@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VenueVault — Smart Event Ticket Booking &amp; Venue Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ══════════════════════════════════════════════════════════
+     HOME / DISCOVERY PORTAL
+     ══════════════════════════════════════════════════════════ -->
+  <div id="landing-screen">
+
+    <!-- A. STICKY NAVIGATION BAR -->
+    <header class="site-navbar" id="siteNavbar">
+      <div class="nav-container">
+        <a href="#home-hero" class="brand-link" onclick="scrollToSection('home-hero', event)">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M20 12V22H4V12M22 7H2v5h20V7zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">VenueVault</span>
+            <span class="brand-tag">SMART TICKETING</span>
+          </div>
+        </a>
+
+        <nav class="home-nav-links" id="homeNavLinks" aria-label="Primary Navigation">
+          <a href="#home-hero" onclick="scrollToSection('home-hero', event)">Home</a>
+          <a href="#explore-events" onclick="scrollToSection('explore-events', event)">Explore Events</a>
+          <a href="#categories-section" onclick="scrollToSection('categories-section', event)">Categories</a>
+          <a href="#my-tickets" onclick="openWorkspacePage('mytickets', event)">My Tickets</a>
+          <a href="#about-section" onclick="scrollToSection('about-section', event)">About Us</a>
+        </nav>
+
+        <div class="nav-right-actions">
+          <button class="icon-pill-btn" onclick="openWishlistDrawer()" title="Saved Events" aria-label="Open Wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+            </svg>
+            <span class="pill-count" id="homeWishlistCount">0</span>
+          </button>
+
+          <button class="icon-pill-btn" onclick="toggleNotificationPanel()" title="Notifications"
+            aria-label="Open Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+              <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 01-3.46 0" />
+            </svg>
+            <span class="pill-count pill-count-warn hidden" id="homeNotifBadge">0</span>
+          </button>
+
+          <button class="icon-pill-btn" id="homeThemeToggle" onclick="toggleTheme()" title="Toggle Theme"
+            aria-label="Toggle Light or Dark Theme">🌙</button>
+
+          <button class="btn btn-ghost btn-sm" id="navSignInBtn" onclick="openAuthModal('login')">Sign
+            In</button>
+          <button class="btn btn-primary btn-sm" id="navRegisterBtn" onclick="openAuthModal('register')">Create
+            Account</button>
+          <button class="btn btn-primary btn-sm hidden" id="navWorkspaceBtn"
+            onclick="openWorkspacePage('dashboard')">Workspace →</button>
+
+          <button class="mobile-hamburger" onclick="toggleHomeMobileMenu()" aria-label="Toggle Navigation Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- B. HERO SECTION -->
+    <section class="home-hero" id="home-hero">
+      <div class="hero-backdrop-art" aria-hidden="true">
+        <div class="hero-arena-beams"></div>
+        <div class="grid-overlay"></div>
+        <div class="glow-orb glow-1"></div>
+        <div class="glow-orb glow-2"></div>
+        <div class="glow-orb glow-3"></div>
+      </div>
+
+      <div class="home-container hero-grid">
+        <div class="hero-copy reveal">
+          <h1 class="hero-main-heading">Experience More.<br><span class="text-gradient">Book Smarter.</span></h1>
+          <p class="hero-sub">
+            Discover unforgettable events, explore amazing experiences and secure your seats with intelligent ticket
+            booking.
+          </p>
+
+          <!-- Hero Search Bar -->
+          <div class="hero-search-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="heroSearchInput" placeholder="Search concerts, tech summits, sports, venues…"
+              oninput="syncHeroSearch()" />
+            <button type="button" class="hero-search-clear hidden" id="heroSearchClear"
+              onclick="clearHeroSearch()">Clear</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="runHeroSearch()">Search</button>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-cta" onclick="scrollToSection('explore-events')">
+              Explore Events
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button class="btn-cta-ghost" onclick="openWorkspacePage('book')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg>
+              Book Tickets
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Info Cards -->
+        <div class="hero-floating-grid reveal">
+          <div class="float-info-card fic-cyan">
+            <div class="fic-icon">🎭</div>
+            <div>
+              <div class="fic-value" id="heroLiveEvents">6</div>
+              <div class="fic-label">Live Events</div>
+              <div class="fic-sub">Curated across 6 categories</div>
+            </div>
+          </div>
+          <div class="float-info-card fic-green">
+            <div class="fic-icon">🪑</div>
+            <div>
+              <div class="fic-value" id="heroAvailSeats">300</div>
+              <div class="fic-label">Available Seats</div>
+              <div class="fic-sub">Independent per-event seat pools</div>
+            </div>
+          </div>
+          <div class="float-info-card fic-purple">
+            <div class="fic-icon">⚡</div>
+            <div>
+              <div class="fic-value">Instant</div>
+              <div class="fic-label">Instant Booking</div>
+              <div class="fic-sub">QR E-Pass generated live</div>
+            </div>
+          </div>
+          <div class="float-info-card fic-orange">
+            <div class="fic-icon">⏳</div>
+            <div>
+              <div class="fic-value" id="heroWaitCount">0</div>
+              <div class="fic-label">Smart Waitlist</div>
+              <div class="fic-sub">Event &amp; tier-scoped priority</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. CATEGORIES & FEATURED EVENTS -->
+    <section class="home-section" id="categories-section">
+      <div class="home-container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">CURATED EXPERIENCES</span>
+            <h2>Browse by Category</h2>
+          </div>
+        </div>
+
+        <div class="category-pills-grid reveal" id="categoryQuickGrid"></div>
+
+        <div class="section-head reveal" style="margin-top:42px">
+          <div>
+            <span class="section-eyebrow">HIGHEST DEMAND</span>
+            <h2>Trending Events</h2>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="scrollToSection('explore-events')">Explore All →</button>
+        </div>
+
+        <div class="featured-events-grid" id="trendingEventsGrid"></div>
+
+        <div class="section-head reveal" style="margin-top:46px">
+          <div>
+            <span class="section-eyebrow">CURATED LINEUP</span>
+            <h2>Featured Events</h2>
+          </div>
+        </div>
+
+        <div class="featured-events-grid" id="featuredEventsGrid"></div>
+
+        <div class="section-head reveal" style="margin-top:46px">
+          <div>
+            <span class="section-eyebrow">PERSONALIZED PICKS</span>
+            <h2>Recommended For You</h2>
+          </div>
+        </div>
+
+        <div class="featured-events-grid" id="recommendedEventsGrid"></div>
+
+        <!-- Technical Innovation Showcase -->
+        <div class="section-head reveal" style="margin-top:52px">
+          <div>
+            <span class="section-eyebrow">ENGINEERING &amp; INNOVATION</span>
+            <h2>Built on Real DSA, AI &amp; Atomic Security</h2>
+          </div>
+        </div>
+        <div class="why-grid reveal" style="margin-top:16px">
+          <div class="why-card">
+            <div class="why-icon">🔄</div>
+            <h4>Circular &amp; Priority Queues (C + Python)</h4>
+            <p>Per-event circular seat pooling (O(1)) paired with a strict priority + FIFO waiting list compiled in C
+              (<code>ticket_queue.exe</code>).</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <h4>Greedy Seat Map &amp; Hash Indexing</h4>
+            <p>Sliding-window adjacent seat allocation, Merge Sort event ranking, and separate-chaining Hash Map
+              lookups.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🔐</div>
+            <h4>SHA-256 QR &amp; Atomic Check-In</h4>
+            <p>ISO-18004 QR passes with hashed token storage and transactional single-use verification preventing
+              duplicate scans.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🤖</div>
+            <h4>Grounded AI &amp; Demand Forecasting</h4>
+            <p>Natural-language search, explainable recommendations, and velocity-based demand estimates with offline
+              fallback.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. EXPLORE EVENTS SECTION -->
+    <section class="home-section home-section-alt" id="explore-events">
+      <div class="home-container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">LIVE DISCOVERY ENGINE</span>
+            <h2>Explore All Events</h2>
+          </div>
+          <div class="view-toggle-group" role="group" aria-label="View Mode">
+            <button class="view-btn active" id="viewGridBtn" onclick="setExploreView('grid')">⊞ Grid</button>
+            <button class="view-btn" id="viewListBtn" onclick="setExploreView('list')">☰ List</button>
+          </div>
+        </div>
+
+        <!-- Natural-Language AI Smart Search -->
+        <div class="ai-smart-search-bar reveal">
+          <span class="ai-spark-badge">✨ AI Smart Search</span>
+          <input type="text" id="smartSearchInput" class="form-control"
+            placeholder="Try: 'Find technology events under ₹500' or 'music events in Mumbai' or 'VIP workshops'…"
+            onkeydown="if(event.key==='Enter') runSmartSearch()" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="runSmartSearch()">Ask AI Search</button>
+          <button type="button" class="btn btn-ghost btn-sm hidden" id="smartSearchResetBtn"
+            onclick="resetSmartSearch()">Reset</button>
+        </div>
+        <div id="smartSearchChips" class="ai-chips-row hidden"></div>
+
+        <!-- Advanced Search & Filter Bar -->
+        <div class="explore-toolbar reveal">
+          <div class="explore-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="exploreSearch" placeholder="Search by event name, venue, location…"
+              oninput="scheduleExploreFetch()" />
+            <button type="button" class="clear-x-btn hidden" id="exploreClearBtn" onclick="clearExploreSearch()"
+              title="Clear search">✕</button>
+          </div>
+
+          <select class="form-control explore-select" id="exploreCategory" onchange="fetchFilteredEvents()"
+            aria-label="Filter by Category">
+            <option value="all">All Categories</option>
+            <option value="Technology">Technology</option>
+            <option value="AI and Machine Learning">AI and Machine Learning</option>
+            <option value="Coding and Hackathons">Coding and Hackathons</option>
+            <option value="Music and Concerts">Music and Concerts</option>
+            <option value="Sports">Sports</option>
+            <option value="Workshops">Workshops</option>
+            <option value="Business and Entrepreneurship">Business and Entrepreneurship</option>
+            <option value="Cultural Events">Cultural Events</option>
+            <option value="Education">Education</option>
+          </select>
+
+          <select class="form-control explore-select" id="exploreLocation" onchange="fetchFilteredEvents()"
+            aria-label="Filter by Location">
+            <option value="all">All Cities</option>
+          </select>
+
+          <select class="form-control explore-select" id="exploreDateFilter" onchange="fetchFilteredEvents()"
+            aria-label="Filter by Date">
+            <option value="all">All Dates</option>
+            <option value="this-month">Dec 2026</option>
+            <option value="next-month">Jan 2027</option>
+            <option value="later">Feb+ 2027</option>
+          </select>
+
+          <select class="form-control explore-select" id="explorePriceFilter" onchange="fetchFilteredEvents()"
+            aria-label="Filter by Max Price">
+            <option value="">Any Price</option>
+            <option value="450">Under ₹450</option>
+            <option value="600">Under ₹600</option>
+            <option value="800">Under ₹800</option>
+          </select>
+
+          <select class="form-control explore-select" id="exploreAvailFilter" onchange="fetchFilteredEvents()"
+            aria-label="Filter by Availability">
+            <option value="all">All Availability</option>
+            <option value="available">Seats Available</option>
+            <option value="low">Filling Fast (&le;15)</option>
+            <option value="soldout">Sold Out</option>
+          </select>
+
+          <select class="form-control explore-select" id="exploreSort" onchange="fetchFilteredEvents()"
+            aria-label="Sort Events">
+            <option value="upcoming">Sort: Upcoming Date</option>
+            <option value="popularity">Sort: Popularity</option>
+            <option value="price_asc">Sort: Price Low → High</option>
+            <option value="price_desc">Sort: Price High → Low</option>
+            <option value="name">Sort: Name A–Z</option>
+          </select>
+
+          <button class="btn btn-ghost btn-sm" onclick="resetExploreFilters()">Reset</button>
+        </div>
+
+        <div class="explore-meta-row">
+          <span id="exploreResultCount">Showing events</span>
+        </div>
+
+        <div class="skeleton-grid hidden" id="exploreLoadingSkeleton">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+        <div class="explore-events-grid" id="exploreEventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- E. WHY CHOOSE VENUEVAULT -->
+    <section class="home-section" id="about-section">
+      <div class="home-container">
+        <div class="section-head section-head-center reveal">
+          <span class="section-eyebrow">BUILT FOR RELIABILITY &amp; SPEED</span>
+          <h2>Why Choose VenueVault?</h2>
+          <p class="section-desc">Engineered with deterministic queue data structures and an intuitive attendee-first
+            interface.</p>
+        </div>
+
+        <div class="why-grid reveal">
+          <div class="why-card">
+            <div class="why-icon">🎯</div>
+            <h3>Smart Seat Selection</h3>
+            <p>Interactive 50-seat arena map with clear General, VIP, and Premium rows plus auto-FIFO fallback.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🎫</div>
+            <h3>Instant Digital Tickets</h3>
+            <p>Receive a formatted booking confirmation and printable digital pass the moment your seats lock.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">📱</div>
+            <h3>QR-Based Verification</h3>
+            <p>Every confirmed booking includes a unique verification token and deterministic scannable SVG QR code.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">⏳</div>
+            <h3>Priority-Based Waiting List</h3>
+            <p>Linked-list waitlist preserves URGENT &gt; HIGH &gt; NORMAL ordering with FIFO fairness inside each tier.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <h3>Automatic Seat Allocation</h3>
+            <p>When a ticket is cancelled, freed seats re-enter <code>SeatQueue</code> and promote matching waiters
+              automatically.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🔄</div>
+            <h3>Easy Ticket Cancellation</h3>
+            <p>Cancel in one click with confirmation modals, instant seat release, and live notification updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. HOW IT WORKS -->
+    <section class="home-section home-section-alt">
+      <div class="home-container">
+        <div class="section-head section-head-center reveal">
+          <span class="section-eyebrow">SEAMLESS 4-STEP FLOW</span>
+          <h2>How VenueVault Works</h2>
+        </div>
+
+        <div class="steps-grid reveal">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Discover an Event</h3>
+            <p>Search by name, category, or venue and preview full schedules, tiers, and remaining arena capacity.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Select Your Seats</h3>
+            <p>Click specific Premium, VIP, or General seats on the map — or let the circular queue assign them.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Confirm Your Booking</h3>
+            <p>Validate details, check live pricing, or join the priority waitlist automatically if the venue is full.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Receive Digital Ticket</h3>
+            <p>Download or print your verified QR E-Pass immediately and track updates in the Notification Center.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. TESTIMONIALS SECTION -->
+    <section class="home-section">
+      <div class="home-container">
+        <div class="section-head section-head-center reveal">
+          <span class="section-eyebrow">COMMUNITY FEEDBACK</span>
+          <h2>Loved by Event Organizers &amp; Attendees</h2>
+        </div>
+
+        <div class="testimonials-grid reveal">
+          <article class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p>“Selecting front-row Premium seats on the live arena grid took seconds, and the printable QR pass worked
+              right out of the box.”</p>
+            <div class="t-author">
+              <div class="t-avatar">AK</div>
+              <div><strong>Ananya Kulkarni</strong><span>Tech Summit Attendee</span></div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p>“When our workshop hit capacity, the priority waitlist kept everything fair and auto-promoted attendees
+              the moment someone cancelled.”</p>
+            <div class="t-author">
+              <div class="t-avatar">RS</div>
+              <div><strong>Rohan Singhania</strong><span>Campus Event Lead</span></div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p>“Seeing the circular SeatQueue and linked-list WaitQueue animate alongside real bookings makes this ideal
+              for engineering demos.”</p>
+            <div class="t-author">
+              <div class="t-avatar">MN</div>
+              <div><strong>Meera Nair</strong><span>Computer Engineering Reviewer</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- I. FOOTER -->
+    <footer class="site-footer">
+      <div class="home-container footer-grid">
+        <div class="footer-brand">
+          <div class="brand-link" style="margin-bottom:12px">
+            <div class="brand-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M20 12V22H4V12M22 7H2v5h20V7zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <span class="brand-name">VenueVault</span>
+              <span class="brand-tag">SMART VENUE PLATFORM</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Smart Event Ticket Booking &amp; Venue Management System powered by circular-array seat pooling and priority
+            linked-list queues.
+          </p>
+          <div class="social-row">
+            <a href="#home-hero" aria-label="GitHub" title="GitHub (Demo)">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17">
+                <path
+                  d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.79.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+            </a>
+            <a href="#home-hero" aria-label="LinkedIn" title="LinkedIn (Demo)">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17">
+                <path
+                  d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+            <a href="#home-hero" aria-label="X" title="X (Demo)">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home-hero" onclick="scrollToSection('home-hero', event)">Home</a></li>
+            <li><a href="#explore-events" onclick="scrollToSection('explore-events', event)">Explore Events</a></li>
+            <li><a href="#my-tickets" onclick="openWorkspacePage('mytickets', event)">My Tickets</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#explore-events" onclick="filterHomeByCategory('Technology', event)">Technology</a></li>
+            <li><a href="#explore-events" onclick="filterHomeByCategory('Music and Concerts', event)">Music &amp;
+                Concerts</a></li>
+            <li><a href="#explore-events" onclick="filterHomeByCategory('Sports', event)">Sports</a></li>
+            <li><a href="#explore-events" onclick="filterHomeByCategory('Workshops', event)">Workshops</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Platform &amp; Tech</h4>
+          <ul class="footer-links footer-contact">
+            <li>⚡ Node.js + Python SQLite + C Engine</li>
+            <li>🔐 Scrypt Auth · CSRF · SHA-256 QR</li>
+            <li>🤖 Grounded AI Event Discovery &amp; Insights</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="home-container footer-bottom-inner">
+          <span>© 2026 VenueVault — Smart Event Ticketing &amp; Venue Management Platform.</span>
+          <span>Node.js · Python · SQLite WAL · C Queue Engine · WebSockets</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+     MAIN APP WORKSPACE
+     ══════════════════════════════════════════════════════════ -->
+  <div id="app-screen" class="hidden">
+
+    <!-- Mobile Workspace Bar -->
+    <div class="mobile-topbar">
+      <button class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Toggle Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <span class="logo-text">VenueVault</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="icon-pill-btn" onclick="toggleNotificationPanel()" aria-label="Notifications">
+          🔔 <span class="pill-count pill-count-warn hidden" id="mobileNotifBadge">0</span>
+        </button>
+        <span class="badge badge-info" id="mobileAvailPill">50 free</span>
+      </div>
+    </div>
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20 12V22H4V12M22 7H2v5h20V7zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <span class="logo-text">VenueVault</span>
+          <span class="logo-ver">SMART TICKETING</span>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-item" onclick="returnToHome()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span>Home Portal</span>
+        </div>
+
+        <div class="nav-section-label">Ticketing &amp; Queue</div>
+        <div class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-page="book">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2" />
+            <line x1="1" y1="10" x2="23" y2="10" />
+          </svg>
+          <span>Book Ticket</span>
+          <span class="nav-pill" id="nav-avail-pill">50</span>
+        </div>
+        <div class="nav-item" data-page="mytickets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>My Tickets</span>
+          <span class="nav-pill" id="nav-tickets-pill">0</span>
+        </div>
+        <div class="nav-item" data-page="queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span>Wait Queue</span>
+          <span class="nav-pill nav-pill-warn" id="nav-queue-pill">0</span>
+        </div>
+        <div class="nav-item" data-page="wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+          </svg>
+          <span>Saved Events</span>
+          <span class="nav-pill" id="nav-wishlist-pill">0</span>
+        </div>
+
+        <div class="nav-section-label">Analytics &amp; Account</div>
+        <div class="nav-item" data-page="ai-hub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
+          </svg>
+          <span>AI Hub &amp; Assistant</span>
+        </div>
+        <div class="nav-item" data-page="statistics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>Statistics</span>
+        </div>
+        <div class="nav-item" data-page="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Profile</span>
+        </div>
+
+        <div id="nav-group-organizer" class="hidden">
+          <div class="nav-section-label">Organizer Studio</div>
+          <div class="nav-item" data-page="org-overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3h18v18H3z" />
+              <path d="M3 9h18M9 21V9" />
+            </svg>
+            <span>Organizer Hub</span>
+          </div>
+          <div class="nav-item" data-page="org-events">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Manage Events</span>
+          </div>
+          <div class="nav-item" data-page="org-bookings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+            </svg>
+            <span>Event Bookings</span>
+          </div>
+          <div class="nav-item" data-page="org-analytics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>Event Analytics</span>
+          </div>
+          <div class="nav-item" data-page="org-scanner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2" />
+              <rect x="7" y="7" width="10" height="10" rx="1" />
+            </svg>
+            <span>QR Check-In</span>
+          </div>
+          <div class="nav-item" data-page="org-ai-insights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M12 2a7 7 0 017 7c0 2.6-1.4 4.8-3.5 6v2a1 1 0 01-1 1h-5a1 1 0 01-1-1v-2C6.4 13.8 5 11.6 5 9a7 7 0 017-7z" />
+              <line x1="9" y1="21" x2="15" y2="21" />
+            </svg>
+            <span>AI Insights &amp; Demand</span>
+          </div>
+        </div>
+
+        <div id="nav-group-admin" class="hidden">
+          <div class="nav-section-label">Admin Control</div>
+          <div class="nav-item" data-page="admin-overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>Admin Overview</span>
+          </div>
+          <div class="nav-item" data-page="admin-users">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+            </svg>
+            <span>Users &amp; Organizers</span>
+          </div>
+          <div class="nav-item" data-page="admin-events">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span>Platform Events</span>
+          </div>
+          <div class="nav-item" data-page="admin-reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.21 15.89A10 10 0 118 2.83" />
+              <path d="M22 12A10 10 0 0012 2v10z" />
+            </svg>
+            <span>Platform Reports</span>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user" id="sidebar-user">
+          <div class="su-avatar" id="su-avatar">U</div>
+          <div class="su-info">
+            <div class="su-name" id="su-name">User</div>
+            <div class="su-email" id="su-email">user@venuevault.io</div>
+            <span class="role-pill" id="su-role">Customer</span>
+          </div>
+        </div>
+        <div class="sidebar-actions-row">
+          <button class="theme-btn" id="themeToggle" title="Toggle Dark/Light Theme">🌙</button>
+          <button class="theme-btn" onclick="toggleNotificationPanel()" title="Notification Center">
+            🔔 <span id="sidebarNotifCount" style="font-size:.75rem;font-weight:700">0</span>
+          </button>
+          <button class="theme-btn" onclick="doLogout()" title="Sign Out">⏻</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header-row">
+          <div class="page-header" style="margin-bottom:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <div>
+              <h1>Command Dashboard</h1>
+            </div>
+          </div>
+          <div class="quick-toolbar">
+            <button class="btn btn-primary btn-sm" onclick="navigateTo('book')">+ New Booking</button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card sc-cyan">
+            <div class="stat-top"><span class="stat-label">Available Seats</span><span class="stat-chip">POOL</span>
+            </div>
+            <div class="stat-num" id="d-available">50</div>
+            <div class="stat-foot" id="d-avail-foot">100% capacity open</div>
+          </div>
+          <div class="stat-card sc-green">
+            <div class="stat-top"><span class="stat-label">Booked Seats</span><span class="stat-chip">ACTIVE</span>
+            </div>
+            <div class="stat-num" id="d-booked">0</div>
+            <div class="stat-foot" id="d-revenue-foot">Revenue: ₹0</div>
+          </div>
+          <div class="stat-card sc-orange">
+            <div class="stat-top"><span class="stat-label">In Wait Queue</span><span class="stat-chip">PRIORITY</span>
+            </div>
+            <div class="stat-num" id="d-waiting">0</div>
+            <div class="stat-foot" id="d-next-wait">Queue is clear</div>
+          </div>
+          <div class="stat-card sc-purple">
+            <div class="stat-top"><span class="stat-label">Unique Attendees</span><span class="stat-chip">USERS</span>
+            </div>
+            <div class="stat-num" id="d-users">0</div>
+            <div class="stat-foot" id="d-tickets-foot">0 confirmed passes</div>
+          </div>
+        </div>
+
+        <div class="dash-mid-grid">
+          <div class="card">
+            <div class="card-head-row">
+              <h2>Live Event Lineup</h2>
+              <span class="badge badge-info">Click to Book</span>
+            </div>
+            <div class="events-grid" id="eventsShowcase"></div>
+          </div>
+
+          <div class="card occupancy-card">
+            <h2>Arena Occupancy</h2>
+            <div class="gauge-wrap">
+              <svg class="occupancy-svg" viewBox="0 0 160 160">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00d4ff" />
+                    <stop offset="100%" stop-color="#22d470" />
+                  </linearGradient>
+                </defs>
+                <circle class="gauge-track" cx="80" cy="80" r="64" />
+                <circle class="gauge-fill" id="dashGaugeFill" cx="80" cy="80" r="64" />
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-pct" id="dashGaugePct">0%</div>
+                <div class="gauge-sub">Filled</div>
+              </div>
+            </div>
+            <div class="mini-stat"><span>Next Seat in Queue</span><strong id="dashNextSeat">#1</strong></div>
+            <div class="mini-stat"><span>Front of Waitlist</span><strong id="dashFrontWait">None</strong></div>
+            <div class="mini-stat"><span>Gross Revenue</span><strong id="dashRevenue">₹0</strong></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row">
+            <h2>Recent System Activity</h2>
+            <span class="badge badge-success">Live Stream</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>User</th>
+                  <th>Event</th>
+                  <th>Details</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="activityLog">
+                <tr>
+                  <td colspan="5" style="color:var(--text-muted);text-align:center;padding:32px">No activity yet — book
+                    a ticket or join a waitlist to get started.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOK TICKET -->
+      <div class="page" id="page-book">
+        <div class="page-header-row">
+          <div class="page-header" style="margin-bottom:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" />
+              <line x1="1" y1="10" x2="23" y2="10" />
+            </svg>
+            <div>
+              <h1>Book Ticket &amp; Interactive Arena</h1>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="clearSelectedSeats()">Clear Seat Selection</button>
+        </div>
+
+        <div class="book-layout">
+          <div class="card">
+            <h2>Booking Details</h2>
+            <div class="form-row">
+              <div class="form-group"><label>Account Holder</label><input class="form-control" id="b-name" readonly
+                  placeholder="Signed-in user" /></div>
+              <div class="form-group"><label>Registered Email</label><input class="form-control" id="b-email"
+                  type="email" readonly placeholder="Signed-in email" /></div>
+            </div>
+            <div class="form-group">
+              <label>Event (Independent Seat Inventory)</label>
+              <select class="form-control" id="b-event" onchange="onBookEventChange()"></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Event Date</label><input class="form-control" id="b-date" type="date"
+                  readonly /></div>
+              <div class="form-group">
+                <label>Seat Category</label>
+                <select class="form-control" id="b-seat">
+                  <option value="General">General</option>
+                  <option value="VIP">VIP</option>
+                  <option value="Premium">Premium</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Quantity</label>
+              <input class="form-control" id="b-qty" type="number" min="1" max="10" value="1" />
+            </div>
+            <div class="form-group" style="margin-top:-4px;margin-bottom:12px">
+              <label class="checkbox-inline"><input type="checkbox" id="b-accessibility" /> Request accessibility
+                accommodation if waitlisted</label>
+            </div>
+
+            <div class="price-preview" id="price-preview">
+              <div>
+                <div>Estimated Checkout Total</div>
+                <div class="price-sub" id="price-breakdown">1 × General (₹500)</div>
+                <div class="selected-chips-row" id="selectedSeatsChips"></div>
+              </div>
+              <span class="price-val" id="price-val">₹500</span>
+            </div>
+
+            <div class="rec-panel">
+              <div class="rec-panel-head">
+                <strong>✨ Smart Seat Recommendation</strong>
+                <span style="font-size:.72rem;color:var(--text-muted)">Max 10 seats</span>
+              </div>
+              <div class="form-row" style="gap:8px;margin-bottom:8px">
+                <div class="form-group" style="margin-bottom:0">
+                  <label>Preferred Tier</label>
+                  <select class="form-control" id="rec-category" onchange="syncRecommendCategory()">
+                    <option value="General">General</option>
+                    <option value="VIP">VIP</option>
+                    <option value="Premium">Premium</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                  <label>Tickets</label>
+                  <input class="form-control" id="rec-qty" type="number" min="1" max="10" value="2" />
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                  <label>Max Budget (₹)</label>
+                  <input class="form-control" id="rec-budget" type="number" min="100" placeholder="Optional" />
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <label class="checkbox-inline" style="margin:0"><input type="checkbox" id="rec-adjacent" checked />
+                  Prefer adjacent consecutive seats</label>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnRecommendSeats"
+                  onclick="requestSeatRecommendation()">Find Best Seats</button>
+              </div>
+              <div class="rec-result hidden" id="recResultBox"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button type="button" class="btn btn-ghost" style="flex:1" onclick="holdSelectedSeats()">Hold Seats
+                (5m)</button>
+              <button type="button" class="btn btn-primary" style="flex:2" onclick="openCheckoutModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                  <path d="M20 12V22H4V12M22 7H2v5h20V7zM12 22V7" />
+                </svg>
+                Review &amp; Checkout →
+              </button>
+            </div>
+          </div>
+
+          <div class="card arena-card">
+            <div class="card-head-row">
+              <div>
+                <h2>Interactive Arena Map</h2>
+                <div style="font-size:.78rem;color:var(--accent-cyan);margin-top:2px" id="arena-event-title">Select an
+                  event</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="live-ws-pill" id="realtimeStatusPill">● Live Sync</span>
+                <span class="avail-pill" id="avail-summary">50 seats available</span>
+              </div>
+            </div>
+
+            <div class="stage-banner">
+              <span>★ MAIN STAGE / ARENA FRONT ★</span>
+            </div>
+
+            <div class="seat-legend">
+              <span class="sl-item"><span class="sl-dot sl-premium"></span>Premium (1–10)</span>
+              <span class="sl-item"><span class="sl-dot sl-vip"></span>VIP (11–25)</span>
+              <span class="sl-item"><span class="sl-dot sl-avail"></span>General (26–50)</span>
+              <span class="sl-item"><span class="sl-dot sl-selected"></span>Selected</span>
+              <span class="sl-item"><span class="sl-dot sl-held"></span>Temp Held</span>
+              <span class="sl-item"><span class="sl-dot sl-booked"></span>Booked</span>
+            </div>
+
+            <div id="seatMapBook" class="seat-grid-rows"></div>
+
+            <div class="arena-footer-tip" id="seatHoverInfo">
+              Hover over any seat for tier &amp; passenger details · Click available seats to reserve directly
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY TICKETS & BOOKING HISTORY -->
+      <div class="page" id="page-mytickets">
+        <div class="page-header-row">
+          <div class="page-header" style="margin-bottom:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            <div>
+              <h1>My Booking History &amp; E-Passes</h1>
+            </div>
+          </div>
+          <div class="ticket-filter-pills" id="ticketStatusFilter">
+            <button class="filter-pill active" data-status="all"
+              onclick="setTicketStatusFilter('all', this)">All</button>
+            <button class="filter-pill" data-status="upcoming"
+              onclick="setTicketStatusFilter('upcoming', this)">Upcoming</button>
+            <button class="filter-pill" data-status="completed"
+              onclick="setTicketStatusFilter('completed', this)">Completed</button>
+            <button class="filter-pill" data-status="Cancelled"
+              onclick="setTicketStatusFilter('Cancelled', this)">Cancelled</button>
+          </div>
+        </div>
+
+        <div class="history-summary-row">
+          <div class="mini-kpi"><span>Total Bookings</span><strong id="histTotalCount">0</strong></div>
+          <div class="mini-kpi"><span>Confirmed</span><strong id="histConfirmedCount"
+              style="color:var(--accent-green)">0</strong></div>
+          <div class="mini-kpi"><span>Cancelled</span><strong id="histCancelledCount"
+              style="color:var(--accent-red)">0</strong></div>
+          <div class="mini-kpi"><span>Total Spend</span><strong id="histSpendTotal"
+              style="color:var(--accent-cyan)">₹0</strong></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+            <h2 style="margin:0;flex:1">All Bookings</h2>
+            <input class="form-control" id="searchTickets" placeholder="Search by name, event, #ID, or seat…"
+              oninput="filterTickets()" style="max-width:300px" />
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Passenger</th>
+                  <th>Event</th>
+                  <th>Date</th>
+                  <th>Seats &amp; Tier</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ticketTable">
+                <tr>
+                  <td colspan="8" style="color:var(--text-muted);text-align:center;padding:32px">No tickets booked yet
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- WAIT QUEUE & ENGINE VISUALIZER -->
+      <div class="page" id="page-queue">
+        <div class="page-header-row">
+          <div class="page-header" style="margin-bottom:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <line x1="3" y1="6" x2="3.01" y2="6" />
+              <line x1="3" y1="12" x2="3.01" y2="12" />
+              <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+            <div>
+              <h1>Priority Waiting List</h1>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm hidden" id="btnPromoteWaitlist" onclick="processQueueManual()">⚡ Promote
+            Eligible Waiters</button>
+        </div>
+
+        <div class="queue-two-col">
+          <div class="card">
+            <h2>Join Event Waitlist</h2>
+            <div class="form-row">
+              <div class="form-group"><label>Account Holder</label><input class="form-control" id="q-name" readonly
+                  placeholder="Signed-in user" /></div>
+              <div class="form-group"><label>Registered Email</label><input class="form-control" id="q-email"
+                  type="email" readonly placeholder="Signed-in email" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Event</label>
+                <select class="form-control" id="q-event" onchange="updateQueueRuleDisplay()"></select>
+              </div>
+              <div class="form-group">
+                <label>Seat Category</label>
+                <select class="form-control" id="q-seat" onchange="updateQueueRuleDisplay()">
+                  <option value="General">General</option>
+                  <option value="VIP">VIP</option>
+                  <option value="Premium">Premium</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Seats Needed</label><input class="form-control" id="q-qty" type="number"
+                min="1" max="10" value="1" /></div>
+            <div class="form-group" style="margin-bottom:14px">
+              <label class="checkbox-inline"><input type="checkbox" id="q-accessibility" /> Verified accessibility
+                accommodation</label>
+            </div>
+            <button class="btn btn-primary btn-full" id="join-queue-btn" onclick="joinQueue()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Enqueue Request
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <h2>Waiting Queue Positions &amp; Status</h2>
+              <span class="badge badge-warning" id="queueNextLabel">Waiting: 0</span>
+            </div>
+            <div id="queueList">
+              <p style="color:var(--text-muted);text-align:center;padding:32px">Queue is empty</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WISHLIST / SAVED EVENTS -->
+      <div class="page" id="page-wishlist">
+        <div class="page-header-row">
+          <div class="page-header" style="margin-bottom:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+            </svg>
+            <div>
+              <h1>Saved Events &amp; Wishlist</h1>
+              <p class="page-subtitle">Your bookmarked events synced with your VenueVault account</p>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="returnToHome('explore-events')">+ Browse More Events</button>
+        </div>
+        <div class="featured-events-grid" id="workspaceWishlistGrid"></div>
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="page" id="page-statistics">
+        <div class="page-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <h1>Analytics &amp; Statistics</h1>
+        </div>
+        <div class="stats-two-col">
+          <div class="card">
+            <h2>Bookings by Event</h2>
+            <div id="eventBarsContainer"></div>
+          </div>
+          <div class="card">
+            <h2>Arena Telemetry Summary</h2>
+            <table>
+              <tbody>
+                <tr>
+                  <td style="color:var(--text-muted)">Total Capacity</td>
+                  <td><strong>50</strong></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted)">Total Booked</td>
+                  <td><strong id="s-booked">0</strong></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted)">Available Seats</td>
+                  <td><strong id="s-avail">50</strong></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted)">Waiting Count</td>
+                  <td><strong id="s-wait">0</strong></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted)">Occupancy Rate</td>
+                  <td><strong id="s-rate">0%</strong></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted)">Cancelled</td>
+                  <td><strong id="s-cancel">0</strong></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted)">Confirmed Revenue</td>
+                  <td><strong id="s-revenue" style="color:var(--accent-green)">₹0</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Seat Tier Distribution</h2>
+          <div class="tier-analytics-grid">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 140 140" class="donut-svg" id="tierDonutSvg">
+                <circle cx="70" cy="70" r="52" class="donut-track"></circle>
+                <circle cx="70" cy="70" r="52" class="donut-seg" id="seg-general"></circle>
+                <circle cx="70" cy="70" r="52" class="donut-seg" id="seg-vip"></circle>
+                <circle cx="70" cy="70" r="52" class="donut-seg" id="seg-premium"></circle>
+              </svg>
+              <div class="donut-center">
+                <span class="donut-total" id="st-total">0</span>
+                <span class="donut-sub">Seats</span>
+              </div>
+            </div>
+            <div class="dist-cards-row">
+              <div class="dist-card" style="border-color:rgba(0,212,255,.35)">
+                <div class="dist-num" style="color:var(--accent-cyan)" id="st-general">0</div>
+                <div class="dist-lbl">General (₹500)</div>
+              </div>
+              <div class="dist-card" style="border-color:rgba(168,85,247,.4)">
+                <div class="dist-num" style="color:#a855f7" id="st-vip">0</div>
+                <div class="dist-lbl">VIP (₹1,500)</div>
+              </div>
+              <div class="dist-card" style="border-color:rgba(245,158,11,.4)">
+                <div class="dist-num" style="color:#f59e0b" id="st-premium">0</div>
+                <div class="dist-lbl">Premium (₹2,500)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="page" id="page-profile">
+        <div class="page-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <h1>Profile &amp; Account</h1>
+        </div>
+        <div class="profile-layout">
+          <div>
+            <div class="card" style="text-align:center">
+              <div class="avatar" id="profileAvatar">U</div>
+              <div style="font-weight:700;font-size:1.15rem" id="profileName">User</div>
+              <div style="margin-top:6px"><span class="role-pill" id="profileRoleBadge">Customer</span></div>
+              <div style="color:var(--text-muted);font-size:.85rem;margin-top:6px" id="profileEmail">user@venuevault.io
+              </div>
+              <div style="color:var(--text-muted);font-size:.8rem;margin-top:4px" id="profileMetaLine">City not set
+              </div>
+
+              <div class="avatar-picker-row">
+                <button type="button" class="av-swatch" style="background:linear-gradient(135deg,#00d4ff,#8b5cf6)"
+                  onclick="setAvatarTheme('linear-gradient(135deg,#00d4ff,#8b5cf6)')" title="Cyan-Violet"></button>
+                <button type="button" class="av-swatch" style="background:linear-gradient(135deg,#22d470,#0284c7)"
+                  onclick="setAvatarTheme('linear-gradient(135deg,#22d470,#0284c7)')" title="Emerald-Blue"></button>
+                <button type="button" class="av-swatch" style="background:linear-gradient(135deg,#f59e0b,#ec4899)"
+                  onclick="setAvatarTheme('linear-gradient(135deg,#f59e0b,#ec4899)')" title="Sunset"></button>
+              </div>
+
+              <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
+                <div class="mini-stat"><span>Confirmed Tickets</span><strong id="p-booked">0</strong></div>
+                <div class="mini-stat"><span>Cancelled Tickets</span><strong id="p-cancelled">0</strong></div>
+                <div class="mini-stat"><span>Saved Wishlist</span><strong id="p-wishlist">0</strong></div>
+                <div class="mini-stat"><span>In Wait Queue</span><strong id="p-queue">0</strong></div>
+                <div class="mini-stat"><span>Total Spent</span><strong id="p-spent"
+                    style="color:var(--accent-green)">₹0</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Edit Profile</h2>
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input class="form-control" id="pf-first"
+                  placeholder="First name" /></div>
+              <div class="form-group"><label>Last Name</label><input class="form-control" id="pf-last"
+                  placeholder="Last name" /></div>
+            </div>
+            <div class="form-group"><label>Registered Email</label><input class="form-control" id="pf-email"
+                type="email" readonly placeholder="email@venuevault.io" /></div>
+            <div class="form-row">
+              <div class="form-group"><label>Phone</label><input class="form-control" id="pf-phone"
+                  placeholder="+91 98765 43210" /></div>
+              <div class="form-group"><label>City</label><input class="form-control" id="pf-city"
+                  placeholder="Mumbai" /></div>
+            </div>
+            <div class="form-group"><label>Bio</label><textarea class="form-control" id="pf-bio" rows="3"
+                placeholder="Tell us about your event interests…"></textarea></div>
+            <button class="btn btn-primary" onclick="saveProfile()">Save Profile Changes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════════
+           ORGANIZER STUDIO PAGES
+           ══════════════════════════════════════════════════════════ -->
+      <div class="page" id="page-org-overview">
+        <div class="page-head">
+          <div>
+            <h2>Organizer Studio</h2>
+            <p>Live event inventory, ticket sales, check-ins, and simulated revenue from SQLite</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" onclick="navigateTo('org-scanner')">📷 Open QR Scanner</button>
+            <button class="btn btn-primary btn-sm" onclick="openOrgEventModal()">+ Create Event</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="orgStatsGrid"></div>
+
+        <div class="card" style="margin-top:20px">
+          <div class="card-head">
+            <h3>Your Events Snapshot</h3>
+            <button class="btn btn-ghost btn-sm" onclick="navigateTo('org-events')">Manage All →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Date &amp; Venue</th>
+                  <th>Sold / Cap</th>
+                  <th>Check-Ins</th>
+                  <th>Waitlist</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orgOverviewEventsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-org-events">
+        <div class="page-head">
+          <div>
+            <h2>Manage Events</h2>
+            <p>Create, edit, upload posters, configure category seat limits, or cancel/delete events</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openOrgEventModal()">+ Create New Event</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Category</th>
+                  <th>Date &amp; Time</th>
+                  <th>Venue &amp; City</th>
+                  <th>Capacity (G/V/P)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orgEventsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-org-bookings">
+        <div class="page-head">
+          <div>
+            <h2>Event Bookings</h2>
+            <p>Search and filter confirmed or cancelled bookings across your events</p>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="p3-filter-bar">
+            <input class="form-control" id="orgBkSearch" placeholder="Search customer, email, booking ref…"
+              oninput="loadOrganizerBookings()" />
+            <select class="form-control" id="orgBkEventFilter" onchange="loadOrganizerBookings()">
+              <option value="0">All Events</option>
+            </select>
+            <select class="form-control" id="orgBkCatFilter" onchange="loadOrganizerBookings()">
+              <option value="all">All Categories</option>
+              <option value="General">General</option>
+              <option value="VIP">VIP</option>
+              <option value="Premium">Premium</option>
+            </select>
+            <select class="form-control" id="orgBkStatusFilter" onchange="loadOrganizerBookings()">
+              <option value="all">All Statuses</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <input class="form-control" id="orgBkDateFilter" type="date" onchange="loadOrganizerBookings()" />
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Booking Ref</th>
+                  <th>Customer</th>
+                  <th>Event</th>
+                  <th>Category &amp; Seats</th>
+                  <th>Booking Status</th>
+                  <th>Ticket Status</th>
+                  <th>Booked On</th>
+                </tr>
+              </thead>
+              <tbody id="orgBookingsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-org-analytics">
+        <div class="page-head">
+          <div>
+            <h2>Event Analytics &amp; Attendees</h2>
+            <p>Real-time attendance percentage, category sales, booking trends, and waitlist</p>
+          </div>
+          <select class="form-control" id="orgAnalyticsEventSelect" style="max-width:300px"
+            onchange="loadOrganizerEventAnalytics()"></select>
+        </div>
+        <div class="stats-grid" id="orgAnalyticsKpis"></div>
+        <div class="grid-2" style="margin-top:20px">
+          <div class="card">
+            <h3>Category-Wise Ticket Sales</h3>
+            <div id="orgAnalyticsCatBars" style="margin-top:14px"></div>
+          </div>
+          <div class="card">
+            <h3>Daily Booking Trends</h3>
+            <div id="orgAnalyticsTrends" style="margin-top:14px"></div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:20px">
+          <div class="card">
+            <h3>Attendee &amp; Check-In List</h3>
+            <div class="table-wrap" style="max-height:320px;overflow:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Attendee</th>
+                    <th>Seat</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="orgAnalyticsAttendeesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Event Waiting List</h3>
+            <div class="table-wrap" style="max-height:320px;overflow:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Tier</th>
+                    <th>Qty</th>
+                    <th>Priority</th>
+                  </tr>
+                </thead>
+                <tbody id="orgAnalyticsWaitlistTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-org-scanner">
+        <div class="page-head">
+          <div>
+            <h2>QR Ticket Scanner &amp; Check-In</h2>
+            <p>Verify attendee QR passes atomically on the backend — prevents duplicate check-ins</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Target Event</label>
+                <select class="form-control" id="scannerEventSelect"></select>
+              </div>
+              <div class="form-group">
+                <label>Entry Gate</label>
+                <input class="form-control" id="scannerGateInput" value="Main Gate" placeholder="e.g. Gate A" />
+              </div>
+            </div>
+            <div class="scanner-viewport" id="scannerViewport">
+              <video id="scannerVideo" playsinline muted class="hidden"></video>
+              <div class="scanner-reticle hidden" id="scannerReticle"></div>
+              <div class="scanner-placeholder" id="scannerPlaceholder">
+                <div style="font-size:2rem;margin-bottom:8px">📷</div>
+                <strong>Camera Scanner Ready</strong>
+                <p style="font-size:.8rem;color:var(--text-muted);margin:4px 0 0">Click Start Scanner to scan attendee
+                  QR codes</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+              <button class="btn btn-primary" id="startScannerBtn" onclick="startQrScanner()">Start Scanner</button>
+              <button class="btn btn-ghost hidden" id="stopScannerBtn" onclick="stopQrScanner()">Stop Camera</button>
+              <label class="btn btn-ghost" style="cursor:pointer">
+                Upload QR Image
+                <input type="file" accept="image/*" class="hidden" onchange="scanQrFromImageFile(this)" />
+              </label>
+            </div>
+            <hr style="border-color:var(--border);margin:18px 0" />
+            <h4 style="margin:0 0 8px">Manual Ticket-ID / Token Backup</h4>
+            <div style="display:flex;gap:8px">
+              <input class="form-control" id="manualTicketInput"
+                placeholder="Enter Ticket ID (e.g. VV-T-1-5) or QR payload" />
+              <button class="btn btn-primary" onclick="verifyManualTicket()">Verify</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Verification Result</h3>
+            <div id="scannerResultBox" class="scanner-result-empty">
+              Awaiting scan or manual ticket ID…
+            </div>
+            <h3 style="margin-top:20px">Recent Check-In History</h3>
+            <div class="table-wrap" style="max-height:280px;overflow:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ticket</th>
+                    <th>Attendee</th>
+                    <th>Seat</th>
+                    <th>Gate</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="scannerHistoryTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════════
+           ADMIN CONTROL PAGES
+           ══════════════════════════════════════════════════════════ -->
+      <div class="page" id="page-admin-overview">
+        <div class="page-head">
+          <div>
+            <h2>Platform Admin Overview</h2>
+            <p>System-wide users, organizers, events, bookings, tickets, and check-ins</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="loadAdminDashboard()">↻ Refresh</button>
+        </div>
+        <div class="stats-grid" id="adminOverviewGrid"></div>
+        <div class="card" style="margin-top:20px">
+          <h3>Recent Platform Activity</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Actor</th>
+                  <th>Role</th>
+                  <th>Details</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="adminActivityTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-admin-users">
+        <div class="page-head">
+          <div>
+            <h2>Users &amp; Organizers Management</h2>
+            <p>Search accounts, activate/deactivate users, and manage organizer verification</p>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="p3-filter-bar">
+            <input class="form-control" id="adminUserSearch" placeholder="Search name, email, organization…"
+              oninput="loadAdminUsers()" />
+            <select class="form-control" id="adminUserRoleFilter" onchange="loadAdminUsers()">
+              <option value="all">All Roles</option>
+              <option value="Customer">Customer</option>
+              <option value="Organizer">Organizer</option>
+              <option value="Admin">Admin</option>
+            </select>
+            <select class="form-control" id="adminUserStatusFilter" onchange="loadAdminUsers()">
+              <option value="all">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Deactivated</option>
+            </select>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Organization</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-admin-events">
+        <div class="page-head">
+          <div>
+            <h2>Platform Event Moderation</h2>
+            <p>Monitor all events, approve/reject submissions, or suspend invalid events</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Organizer</th>
+                  <th>Date &amp; City</th>
+                  <th>Booked / Cap</th>
+                  <th>Approval</th>
+                  <th>Lifecycle</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminEventsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-admin-reports">
+        <div class="page-head">
+          <div>
+            <h2>Platform Reports</h2>
+            <p>Live database reports across categories, monthly bookings, organizers, and attendance</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Events by Category</h3>
+            <div id="adminRepCategories" style="margin-top:12px"></div>
+          </div>
+          <div class="card">
+            <h3>Ticket Sales &amp; Attendance by Tier</h3>
+            <div id="adminRepTicketSales" style="margin-top:12px"></div>
+          </div>
+          <div class="card">
+            <h3>Monthly Bookings</h3>
+            <div id="adminRepMonthly" style="margin-top:12px"></div>
+          </div>
+          <div class="card">
+            <h3>Organizer Activity</h3>
+            <div class="table-wrap" style="margin-top:10px">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Organization</th>
+                    <th>Status</th>
+                    <th>Events</th>
+                    <th>Bookings</th>
+                    <th>Check-Ins</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRepOrgsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════════
+           PHASE 4: AI HUB & ORGANIZER AI INSIGHTS
+           ══════════════════════════════════════════════════════════ -->
+      <div class="page" id="page-ai-hub">
+        <div class="page-head">
+          <div>
+            <h2>VenueVault AI Hub</h2>
+            <p>Personalized recommendations, natural-language event search, and conversational AI assistant</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <h3>✨ Natural-Language Smart Search</h3>
+          <div class="ai-smart-search-bar" style="margin-top:10px">
+            <input type="text" id="hubSmartSearchInput" class="form-control"
+              placeholder="e.g. Find technology events under ₹500, or workshops for students…"
+              onkeydown="if(event.key==='Enter') runHubSmartSearch()" />
+            <button class="btn btn-primary btn-sm" onclick="runHubSmartSearch()">Search</button>
+          </div>
+          <div id="hubSmartSearchMeta" class="ai-chips-row hidden" style="margin-top:10px"></div>
+          <div id="hubSmartSearchResults" class="featured-events-grid" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>🎯 Personalized Event Recommendations</h3>
+            <span class="badge badge-info" id="hubRecModeBadge">Live Affinity Engine</span>
+          </div>
+          <div id="hubRecGrid" class="featured-events-grid" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-org-ai-insights">
+        <div class="page-head">
+          <div>
+            <h2>AI Organizer Insights &amp; Demand Forecasting</h2>
+            <p>Historical velocity-based demand estimates and actionable insights from your real event records</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="loadOrganizerAiInsights()">↻ Refresh AI Analysis</button>
+        </div>
+
+        <div class="ai-disclaimer-banner" id="aiDemandDisclaimer">
+          <strong>AI Estimate Notice:</strong> Demand projections are statistical estimates derived from historical
+          booking velocity and category fill rates, not guaranteed sales.
+        </div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card">
+            <h3>💡 Actionable Organizer Insights</h3>
+            <div id="orgAiInsightsList" style="margin-top:12px"></div>
+          </div>
+          <div class="card">
+            <h3>📊 Category Demand: Actual vs AI Estimate</h3>
+            <div id="orgAiCategoryChart" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <h3>📈 Event-Wise Demand Forecast</h3>
+          <div class="table-wrap" style="margin-top:10px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Days Left</th>
+                  <th>Actual Sold</th>
+                  <th>AI Est. Additional</th>
+                  <th>Projected Total</th>
+                  <th>Demand Level</th>
+                  <th>Trend</th>
+                  <th>Shortage Risk</th>
+                </tr>
+              </thead>
+              <tbody id="orgAiDemandTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+     MODALS & DRAWERS (GLOBAL)
+     ══════════════════════════════════════════════════════════ -->
+
+  <!-- Sign-In / Registration Modal -->
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal login-modal-box">
+      <div class="login-header" style="margin-bottom:16px">
+        <div class="login-logo-sm">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20 12V22H4V12M22 7H2v5h20V7zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="login-title" id="authModalTitle">Sign In to VenueVault</h2>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabSignInBtn" onclick="switchAuthTab('login')">Sign
+          In</button>
+        <button type="button" class="auth-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">Create
+          Account</button>
+      </div>
+
+      <div class="auth-error hidden" id="authErrorBox"></div>
+
+      <div id="authLoginPane">
+        <div class="lf-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" class="lf-input" placeholder="abc@gmail.com" autocomplete="email" />
+        </div>
+        <div class="lf-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" class="lf-input" placeholder="••••••••"
+            autocomplete="current-password" />
+        </div>
+        <button class="btn-login" id="loginSubmitBtn" onclick="doLogin()">Sign In</button>
+      </div>
+
+      <div id="authRegisterPane" class="hidden">
+        <div class="form-row" style="gap:10px">
+          <div class="lf-group" style="flex:1">
+            <label>First Name</label>
+            <input type="text" id="reg-first" class="lf-input" placeholder="Aditi" />
+          </div>
+          <div class="lf-group" style="flex:1">
+            <label>Last Name</label>
+            <input type="text" id="reg-last" class="lf-input" placeholder="Sharma" />
+          </div>
+        </div>
+        <div class="lf-group">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" class="lf-input" placeholder="abc@gmail.com" autocomplete="email" />
+        </div>
+        <div class="lf-group">
+          <label>Account Type</label>
+          <select id="reg-role" class="lf-input" onchange="toggleRegOrgField()">
+            <option value="Customer">Customer (Attendee)</option>
+            <option value="Organizer">Event Organizer</option>
+          </select>
+        </div>
+        <div class="lf-group hidden" id="regOrgGroup">
+          <label>Organization Name</label>
+          <input type="text" id="reg-org" class="lf-input" placeholder="e.g. Horizon Live Events" />
+        </div>
+        <div class="lf-group">
+          <label>Password</label>
+          <input type="password" id="reg-pass" class="lf-input" placeholder="Min 8 chars, A-Z, a-z, 0-9"
+            autocomplete="new-password" />
+          <span class="lf-hint">Use at least 8 characters with uppercase, lowercase, and a number.</span>
+        </div>
+        <button class="btn-login" id="registerSubmitBtn" onclick="doRegister()">Create Account</button>
+      </div>
+
+      <button class="btn-back-hero" onclick="closeAuthModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Event Details Modal -->
+  <div class="modal-overlay hidden" id="eventDetailsModal">
+    <div class="modal event-details-modal">
+      <div class="ed-banner" id="edBanner"></div>
+      <div class="ed-content">
+        <div class="ed-top-row">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="badge badge-info" id="edCategory">Category</span>
+            <span class="badge badge-success" id="edStatus">Available</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-ghost btn-sm" id="edWishlistBtn" onclick="toggleWishlistFromDetails()">♡
+              Save</button>
+            <button class="btn btn-ghost btn-sm" onclick="closeEventDetails()">✕</button>
+          </div>
+        </div>
+        <h2 id="edTitle">Event Title</h2>
+        <p id="edDescription" class="ed-desc"></p>
+
+        <div class="ed-meta-grid">
+          <div class="ed-meta-box"><span>DATE &amp; TIME</span><strong id="edDateTime">—</strong></div>
+          <div class="ed-meta-box"><span>VENUE &amp; ADDRESS</span><strong id="edVenue">—</strong></div>
+          <div class="ed-meta-box"><span>ORGANIZER</span><strong id="edOrganizer">—</strong></div>
+          <div class="ed-meta-box"><span>ARENA SEATS</span><strong id="edAvail">—</strong></div>
+        </div>
+
+        <div class="ed-tiers-row">
+          <div class="ed-tier-chip"><span>General</span><strong id="edPriceGen">₹500</strong><small
+              id="edAvailGen">—</small></div>
+          <div class="ed-tier-chip"><span>VIP</span><strong id="edPriceVip">₹1,500</strong><small
+              id="edAvailVip">—</small></div>
+          <div class="ed-tier-chip"><span>Premium</span><strong id="edPricePre">₹2,500</strong><small
+              id="edAvailPre">—</small></div>
+        </div>
+
+        <div class="ed-policy-grid">
+          <div class="ed-policy-box"><strong>Event Rules</strong>
+            <p id="edRules">—</p>
+          </div>
+          <div class="ed-policy-box"><strong>Cancellation Policy</strong>
+            <p id="edCancelPolicy">—</p>
+          </div>
+          <div class="ed-policy-box"><strong>Booking Instructions</strong>
+            <p id="edBookInst">—</p>
+          </div>
+        </div>
+
+        <div class="ed-actions">
+          <button class="btn btn-primary" id="edBookBtn">Book Tickets →</button>
+          <button class="btn btn-ghost" onclick="closeEventDetails()">Back to Events</button>
+        </div>
+
+        <div class="ed-related-section">
+          <h4>Related Events</h4>
+          <div class="ed-related-grid" id="edRelatedGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Checkout Confirmation Modal (Sandbox Simulated Payment) -->
+  <div class="modal-overlay hidden" id="checkoutModal">
+    <div class="modal" style="width:540px">
+      <div class="card-head-row" style="margin-bottom:10px">
+        <h2 style="margin:0">Review &amp; Checkout</h2>
+        <button class="btn btn-ghost btn-sm" onclick="closeCheckoutModal()">✕</button>
+      </div>
+
+      <div class="checkout-summary-box">
+        <div class="mini-stat"><span>Event</span><strong id="coEventTitle">—</strong></div>
+        <div class="mini-stat"><span>Date &amp; Venue</span><strong id="coEventMeta">—</strong></div>
+        <div class="mini-stat"><span>Attendee</span><strong id="coCustomer">—</strong></div>
+        <div class="mini-stat"><span>Category</span><strong id="coCategory">—</strong></div>
+        <div class="mini-stat"><span>Seats (<span id="coQty">1</span>)</span><strong id="coSeats"
+            style="color:var(--accent-cyan)">Auto-assign</strong></div>
+      </div>
+
+      <div class="checkout-totals-box">
+        <div class="mini-stat"><span>Tickets Subtotal</span><strong id="coSubtotal">₹0</strong></div>
+        <div class="mini-stat"><span>Platform Convenience Fee (2%)</span><strong id="coFee">₹0</strong></div>
+        <div class="mini-stat"><span>GST (18% on fee)</span><strong id="coTax">₹0</strong></div>
+        <div class="mini-stat"
+          style="border-top:1px solid var(--border);padding-top:10px;margin-top:6px;font-size:1rem">
+          <span>Total Payable</span><strong id="coTotal" style="color:var(--accent-green)">₹0</strong>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="margin-top:18px">
+        <button class="btn btn-ghost" onclick="closeCheckoutModal()">Edit Seats</button>
+        <button class="btn btn-primary" id="btnConfirmCheckout" onclick="confirmCheckoutBooking()">Confirm &amp; Pay
+          (Simulated)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Details Modal -->
+  <div class="modal-overlay hidden" id="bookingDetailModal">
+    <div class="modal" style="width:520px">
+      <div class="card-head-row">
+        <h2 style="margin:0">Booking Details</h2>
+        <button class="btn btn-ghost btn-sm" onclick="closeBookingDetailModal()">✕</button>
+      </div>
+      <div id="bookingDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer Modal -->
+  <div class="modal-overlay hidden" id="wishlistModal">
+    <div class="modal" style="width:560px">
+      <div class="card-head-row">
+        <h3>Saved Events (Wishlist)</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeWishlistDrawer()">✕</button>
+      </div>
+      <div id="wishlistModalBody" class="wishlist-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Notification Center Drawer -->
+  <div class="notif-panel hidden" id="notifPanel" role="dialog" aria-label="Notification Center">
+    <div class="notif-header">
+      <div>
+        <strong>Notification Center</strong>
+        <span class="badge badge-info" id="notifUnreadPill">0 unread</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="markAllNotificationsRead()">Mark All Read</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearAllNotifications()">Clear</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleNotificationPanel(false)">✕</button>
+      </div>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="modal-overlay hidden" id="cancelModal">
+    <div class="modal">
+      <h3>Cancel Ticket?</h3>
+      <p style="color:var(--text-muted);margin-bottom:10px">This releases the assigned seat(s) back into
+        <code>SeatQueue</code> and auto-promotes matching waitlist requests.
+      </p>
+      <p id="cancelInfo" style="font-weight:600;color:var(--text-primary)"></p>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal()">Keep Ticket</button>
+        <button class="btn btn-danger" onclick="confirmCancel()">Yes, Cancel &amp; Release</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital Ticket Pass / Booking Confirmation Modal -->
+  <div class="modal-overlay hidden" id="ticketPassModal">
+    <div class="modal pass-modal">
+      <div class="booking-confirm-banner hidden" id="bookingSuccessBanner">
+        <span class="confirm-check">✓</span>
+        <div>
+          <strong>Booking Confirmed!</strong>
+          <span>Your seats are locked and your digital QR ticket is ready.</span>
+        </div>
+      </div>
+
+      <div class="pass-stub" id="passStubContent">
+        <div class="pass-header">
+          <div>
+            <div class="pass-brand">VENUEVAULT · VERIFIED DIGITAL E-PASS</div>
+            <h3 id="passEvent" style="margin:4px 0 0">Event Name</h3>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="badge badge-success" id="passStatusBadge">Valid</span>
+            <span class="badge badge-info" id="passIdBadge">#0001</span>
+          </div>
+        </div>
+
+        <div id="passSeatTabs" class="pass-seat-tabs hidden"></div>
+
+        <div class="pass-body">
+          <div class="pass-meta-grid">
+            <div><span>ATTENDEE</span><strong id="passName">—</strong></div>
+            <div><span>DATE &amp; TIME</span><strong id="passDate">—</strong></div>
+            <div><span>VENUE &amp; CITY</span><strong id="passVenue">—</strong></div>
+            <div><span>CATEGORY</span><strong id="passTier">—</strong></div>
+            <div><span>SEAT(S)</span><strong id="passSeats" style="color:var(--accent-cyan)">—</strong></div>
+            <div><span>TOTAL (SIMULATED)</span><strong id="passPrice" style="color:var(--accent-green)">—</strong></div>
+          </div>
+
+          <div class="pass-divider"><span></span><span></span></div>
+
+          <div class="pass-qr-row">
+            <div class="pass-qr-box" id="passQrBox"></div>
+            <div class="pass-qr-info">
+              <div class="pass-code-label">TICKET ID · BOOKING REF</div>
+              <div class="pass-token" id="passToken">VV-0000-0000</div>
+              <div class="pass-email" id="passEmail">user@venuevault.io</div>
+              <div style="font-size:.7rem;color:var(--text-muted);margin-top:4px" id="passQty">1 Ticket</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closePassModal()">Close</button>
+        <button class="btn btn-ghost" onclick="viewTicketsFromModal()">My Tickets</button>
+        <button class="btn btn-ghost" onclick="downloadActiveTicketPng()">⬇ Download PNG</button>
+        <button class="btn btn-primary" onclick="printPass()">🖨 Print Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Organizer Create / Edit Event Modal -->
+  <div class="modal-overlay hidden" id="orgEventModal">
+    <div class="modal" style="max-width:640px">
+      <div class="modal-head">
+        <h3 id="orgEventModalTitle">Create New Event</h3>
+        <button class="modal-close" onclick="closeOrgEventModal()">✕</button>
+      </div>
+      <input type="hidden" id="orgEvId" value="" />
+      <div class="form-row">
+        <div class="form-group"><label>Event Title *</label><input class="form-control" id="orgEvTitle"
+            placeholder="e.g. Cloud Native Summit 2026" /></div>
+        <div class="form-group"><label>Category *</label>
+          <select class="form-control" id="orgEvCategory">
+            <option>Technology</option>
+            <option>AI and Machine Learning</option>
+            <option>Coding and Hackathons</option>
+            <option>Music and Concerts</option>
+            <option>Sports</option>
+            <option>Workshops</option>
+            <option>Business and Entrepreneurship</option>
+            <option>Cultural Events</option>
+            <option>Education</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date *</label><input class="form-control" id="orgEvDate" type="date" /></div>
+        <div class="form-group"><label>Time *</label><input class="form-control" id="orgEvTime" placeholder="10:00 AM"
+            value="10:00 AM" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Venue Name *</label><input class="form-control" id="orgEvVenue"
+            placeholder="Main Auditorium" /></div>
+        <div class="form-group"><label>City / Location *</label><input class="form-control" id="orgEvLocation"
+            placeholder="Bengaluru" /></div>
+      </div>
+      <div class="form-row" style="grid-template-columns:repeat(3,1fr)">
+        <div class="form-group"><label>General Price (₹)</label><input class="form-control" id="orgEvGenPrice"
+            type="number" min="0" value="500" /></div>
+        <div class="form-group"><label>VIP Price (₹)</label><input class="form-control" id="orgEvVipPrice" type="number"
+            min="0" value="1500" /></div>
+        <div class="form-group"><label>Premium Price (₹)</label><input class="form-control" id="orgEvPrePrice"
+            type="number" min="0" value="2500" /></div>
+      </div>
+      <div class="form-row" id="orgEvSeatLimitsRow" style="grid-template-columns:repeat(3,1fr)">
+        <div class="form-group"><label>General Seats</label><input class="form-control" id="orgEvGenSeats" type="number"
+            min="0" value="25" /></div>
+        <div class="form-group"><label>VIP Seats</label><input class="form-control" id="orgEvVipSeats" type="number"
+            min="0" value="15" /></div>
+        <div class="form-group"><label>Premium Seats</label><input class="form-control" id="orgEvPreSeats" type="number"
+            min="0" value="10" /></div>
+      </div>
+      <div class="form-group">
+        <label>Event Poster (Upload Image or Paste URL)</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input class="form-control" id="orgEvPosterUrl" placeholder="https://... or /uploads/..." />
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer;white-space:nowrap">
+            Upload
+            <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden"
+              onchange="uploadEventPoster(this)" />
+          </label>
+        </div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea class="form-control" id="orgEvDesc" rows="2"
+          placeholder="Describe the event highlights…"></textarea></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeOrgEventModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveOrgEvent()">Save Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating VenueVault AI Event Assistant -->
+  <button class="ai-fab" id="aiFab" onclick="toggleAiDrawer()" title="VenueVault AI Assistant"
+    aria-label="Open VenueVault AI Assistant">
+    ✨ AI Assistant
+  </button>
+
+  <div class="ai-chat-drawer hidden" id="aiChatDrawer" role="dialog" aria-label="VenueVault AI Event Assistant">
+    <div class="ai-chat-head">
+      <div>
+        <strong>VenueVault AI Assistant</strong>
+        <div style="font-size:.72rem;color:var(--text-muted)" id="aiProviderTag">Grounded Live Catalog</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="clearAiChat()" title="Clear Chat">Clear</button>
+        <button class="modal-close" onclick="toggleAiDrawer(false)">✕</button>
+      </div>
+    </div>
+    <div class="ai-chat-suggestions" id="aiSuggestedQuestions">
+      <button type="button" class="ai-chip-btn" onclick="askSuggestedAi('Show me technology events')">Technology
+        events</button>
+      <button type="button" class="ai-chip-btn" onclick="askSuggestedAi('Find events under ₹500')">Under ₹500</button>
+      <button type="button" class="ai-chip-btn" onclick="askSuggestedAi('How can I download my ticket?')">Download
+        ticket</button>
+      <button type="button" class="ai-chip-btn"
+        onclick="askSuggestedAi('What is the cancellation policy?')">Cancellation policy</button>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages"></div>
+    <div class="ai-chat-input-row">
+      <input type="text" class="form-control" id="aiChatInput"
+        placeholder="Ask about events, VIP seats, prices, tickets…"
+        onkeydown="if(event.key==='Enter') sendAiChatMessage()" />
+      <button class="btn btn-primary btn-sm" onclick="sendAiChatMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="qr_util.js"></script>
+  <script src="app.js"></script>
+  <script src="phase3_ui.js"></script>
+  <script src="phase4_ai.js"></script>
+</body>
+
+</html>

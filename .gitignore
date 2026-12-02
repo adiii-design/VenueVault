@@ -1,0 +1,36 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# SQLite Databases & Backups (do not commit runtime user data)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+
+# Uploaded Runtime Assets
+uploads/
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+venv/
+.venv/
+
+# Node / Build / Binaries / Archives
+node_modules/
+dist/
+build/
+*.exe
+*.zip
+*.log
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db
